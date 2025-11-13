@@ -1,0 +1,165 @@
+name: User Story
+description: Create a new user story
+title: "[STORY] "
+labels: ["story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## User Story Template
+        Use this template to create a new user story. User stories should be small, independent pieces of work that deliver value.
+        
+  - type: input
+    id: story-title
+    attributes:
+      label: Story Title
+      description: A brief, descriptive title for this story
+      placeholder: "e.g., User can login with Google OAuth"
+    validations:
+      required: true
+      
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User Story
+      description: Write the story in the standard format
+      placeholder: |
+        As a [type of user],
+        I want [some goal],
+        So that [some reason/benefit].
+        
+        Example:
+        As a developer,
+        I want to authenticate users with Google OAuth,
+        So that users can login without creating a new password.
+      value: |
+        As a [type of user],
+        I want [some goal],
+        So that [some reason/benefit].
+    validations:
+      required: true
+      
+  - type: dropdown
+    id: epic
+    attributes:
+      label: Parent Epic
+      description: Which epic does this story belong to?
+      options:
+        - User Authentication
+        - API Security
+        - Documentation
+        - Performance
+        - None - Standalone Story
+        - Other (specify in description)
+    validations:
+      required: true
+      
+  - type: input
+    id: epic-link
+    attributes:
+      label: Epic Issue Number
+      description: Link to the parent epic issue (if applicable)
+      placeholder: "#123"
+      
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Specific conditions that must be met for this story to be complete
+      placeholder: |
+        List the acceptance criteria as checkboxes:
+        - [ ] User can click "Login with Google" button
+        - [ ] User is redirected to Google OAuth consent screen
+        - [ ] User is redirected back to app after authentication
+        - [ ] User session is created with correct permissions
+        - [ ] Error handling works for failed authentication
+    validations:
+      required: true
+      
+  - type: dropdown
+    id: story-points
+    attributes:
+      label: Story Points / Complexity
+      description: Estimated effort (Fibonacci scale)
+      options:
+        - "1 - Trivial"
+        - "2 - Simple"
+        - "3 - Small"
+        - "5 - Medium"
+        - "8 - Large"
+        - "13 - Very Large"
+        - "21 - Epic (break down further)"
+    validations:
+      required: false
+      
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this story?
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: true
+      
+  - type: dropdown
+    id: target-quarter
+    attributes:
+      label: Target Quarter
+      description: When should this be completed?
+      options:
+        - Q1 2025
+        - Q2 2025
+        - Q3 2025
+        - Q4 2025
+        - Q1 2026
+        - Backlog
+    validations:
+      required: false
+      
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical Details
+      description: Implementation notes, technical considerations, or constraints
+      placeholder: |
+        - Use OAuth2 library XYZ
+        - Follow security guidelines in docs/security.md
+        - Store tokens in Redis with 1hr TTL
+        - Add metrics for authentication success/failure rates
+        
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies & Blockers
+      description: What needs to be done first? Any blockers?
+      placeholder: |
+        Depends on:
+        - #456 - OAuth configuration infrastructure
+        
+        Blocked by:
+        - Waiting for security review
+        
+  - type: textarea
+    id: testing-notes
+    attributes:
+      label: Testing Requirements
+      description: How should this be tested?
+      placeholder: |
+        - Unit tests for OAuth flow
+        - Integration tests with Google OAuth playground
+        - Manual testing checklist in QA environment
+        - Load testing for concurrent authentication requests
+        
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Screenshots, mockups, links to design docs, etc.
+      placeholder: |
+        - Link to design: https://...
+        - Related discussion: #789
+        - Reference implementation: https://...

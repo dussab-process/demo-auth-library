@@ -1,0 +1,127 @@
+name: Epic
+description: Create a new epic to group related user stories and features
+title: "[EPIC] "
+labels: ["epic"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Epic Template
+        Use this template to create a new epic that groups related user stories and features.
+        
+  - type: input
+    id: epic-name
+    attributes:
+      label: Epic Name
+      description: A clear, concise name for this epic
+      placeholder: "e.g., User Authentication, API Security"
+    validations:
+      required: true
+      
+  - type: dropdown
+    id: epic-category
+    attributes:
+      label: Epic Category
+      description: Which feature area does this epic belong to?
+      options:
+        - User Authentication
+        - API Security
+        - Documentation
+        - Performance
+        - Other
+    validations:
+      required: true
+      
+  - type: dropdown
+    id: target-quarter
+    attributes:
+      label: Target Quarter
+      description: When do you plan to complete this epic?
+      options:
+        - Q1 2025
+        - Q2 2025
+        - Q3 2025
+        - Q4 2025
+        - Q1 2026
+        - Future/Backlog
+    validations:
+      required: true
+      
+  - type: textarea
+    id: problem-statement
+    attributes:
+      label: Problem Statement
+      description: What problem does this epic solve? Why is it important?
+      placeholder: |
+        Describe the user need or business problem this epic addresses.
+        
+        Example: Users need a way to authenticate using their existing corporate credentials to reduce password fatigue and improve security.
+    validations:
+      required: true
+      
+  - type: textarea
+    id: success-criteria
+    attributes:
+      label: Success Criteria
+      description: How will we know this epic is complete and successful?
+      placeholder: |
+        List specific, measurable criteria for success:
+        - [ ] Users can authenticate using OAuth2
+        - [ ] Login time is under 2 seconds
+        - [ ] 90% user adoption within first month
+    validations:
+      required: true
+      
+  - type: textarea
+    id: user-stories
+    attributes:
+      label: Related User Stories
+      description: List the user stories that are part of this epic (can be added later)
+      placeholder: |
+        - #123 - As a user, I want to login with Google
+        - #124 - As a user, I want to login with GitHub
+        - #125 - As an admin, I want to configure OAuth providers
+      
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: What other work needs to be completed first? Any blockers?
+      placeholder: |
+        - Requires: Infrastructure setup (#456)
+        - Depends on: API redesign (#789)
+        - Blocked by: Security audit completion
+        
+  - type: textarea
+    id: technical-notes
+    attributes:
+      label: Technical Approach
+      description: High-level technical approach or architecture considerations
+      placeholder: |
+        - OAuth2 implementation using industry-standard libraries
+        - Support for PKCE flow
+        - Token storage in secure HTTP-only cookies
+        
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this epic?
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: true
+      
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Any other information that would be helpful
+      placeholder: |
+        - Links to design docs
+        - User research findings
+        - Competitive analysis
+        - Screenshots or mockups
